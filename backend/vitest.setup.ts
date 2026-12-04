@@ -1,0 +1,11 @@
+process.env.NODE_ENV ??= "test";
+process.env.DATABASE_URL ??= "postgres://postgres:postgres@localhost:5432/shipminutes_test";
+process.env.GITHUB_TOKEN ??= "";
+process.env.OPENROUTER_API_KEY ??= "";
+process.env.ANTHROPIC_API_KEY ??= "";
+process.env.AI_GATEWAY ??= "openrouter";
+process.env.AI_MODEL ??= "";
+process.env.HOST ??= "localhost";
+process.env.PORT ??= "4000";
+process.env.CORS_ORIGIN ??= "*";
+process.env.PUBLIC_BASE_URL ??= "http://localhost:4000";
