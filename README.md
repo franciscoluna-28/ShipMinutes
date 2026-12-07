@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="./logo.png" alt="ShipMinutes cat" width="96" style="image-rendering: pixelated;">
-</p>
-
 <h1 align="center">🐈 ShipMinutes</h1>
 
 <p align="center">Scheduled shipping digests for nontechnical founders.</p>
@@ -9,8 +5,6 @@
 <p align="center">
   <img src="./shipminutes.png" alt="ShipMinutes reports dashboard" width="1080" style="border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.15);">
 </p>
-
-<br>
 
 Connect a GitHub repository, choose a cadence, and get a plain-English report of
 what shipped, with a grounded "Watch" section for open threads. Reports are
