@@ -39,6 +39,20 @@ export const envSchema = z.object({
   RATE_LIMIT_MAX: z.coerce.number().int().positive().default(240),
   CORS_ORIGIN: z.string().default("http://localhost:3000"),
   LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
+  AUTH_ENABLED: z
+    .preprocess(
+      (value) => (value === "" || value === undefined ? "true" : value),
+      z.enum(["true", "false"]),
+    )
+    .transform((value) => value === "true"),
+  AUTH_USER: z.string().default(""),
+  AUTH_PASSWORD_HASH: z.string().default(""),
+  AUTH_SECRET: z.string().default(""),
+  AUTH_SESSION_TTL_HOURS: z.coerce.number().int().positive().default(720),
+  AUTH_COOKIE_SECURE: z.preprocess(
+    (value) => (value === "" || value === undefined ? undefined : value),
+    z.enum(["true", "false"]).optional(),
+  ),
 });
 
 const parsed = envSchema.safeParse(process.env);

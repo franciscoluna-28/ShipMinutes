@@ -25,6 +25,7 @@ export default defineConfig({
       PORT: "4000",
       CORS_ORIGIN: "*",
       PUBLIC_BASE_URL: "http://localhost:4000",
+      AUTH_ENABLED: "false",
     },
   },
 });

@@ -10,7 +10,13 @@ import {
 } from "@/reports/scheduler";
 
 async function main() {
-  const app = await buildApp();
+  let app;
+  try {
+    app = await buildApp();
+  } catch (error) {
+    logger.error({ err: error }, "failed to configure auth");
+    process.exit(1);
+  }
 
   try {
     await app.listen({ port: env.PORT, host: env.HOST });

@@ -61,12 +61,15 @@ export async function createServer(
     return reply.status(404).send({ error: "Not Found" });
   });
 
+  const hasWildcardOrigin = env.corsOrigins.includes("*");
   await app.register(cors, {
     origin:
       env.corsOrigins.length <= 1
         ? (env.corsOrigins[0] ?? false)
         : env.corsOrigins,
     methods: ["GET", "HEAD", "PUT", "PATCH", "POST", "DELETE"],
+    // Cookies cannot be used with a wildcard origin.
+    credentials: !hasWildcardOrigin,
   });
 
   await app.register(rateLimit, {

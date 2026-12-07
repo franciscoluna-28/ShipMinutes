@@ -18,6 +18,7 @@ ShipMinutes is a reports-only backend. No chat, no retrieval, no stored code.
 src/
   api/system/      health + readiness
   api/projects/    GitHub-backed project CRUD
+  auth/            env-configured single-user session auth
   github/          discovery client + commit URLs
   git/             ephemeral workspace, log reader, diff caps
   evidence/        bounded evidence builder
@@ -44,6 +45,10 @@ import alias.
 - Do not add a global AI settings table. Gateway/model live on the schedule with
   env fallback.
 - No credentials table. Secrets come from env.
+- Auth is required by default. Do not add a users/session table; the single
+  credential lives in `AUTH_USER` + `AUTH_PASSWORD_HASH` (Argon2id). Protect new
+  `/api/v1` routes by registering them inside the guarded plugin in
+  `startup/register-routes.ts`.
 - Reports are permanent. Each report embeds its source commit snapshot.
 - Write `usage_events` before the `reports` row.
 - Bound all model input with the report caps. Never send unbounded diffs.

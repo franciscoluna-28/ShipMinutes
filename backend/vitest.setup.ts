@@ -9,3 +9,4 @@ process.env.HOST ??= "localhost";
 process.env.PORT ??= "4000";
 process.env.CORS_ORIGIN ??= "*";
 process.env.PUBLIC_BASE_URL ??= "http://localhost:4000";
+process.env.AUTH_ENABLED ??= "false";
