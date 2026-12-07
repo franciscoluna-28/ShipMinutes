@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import LogoImage from "@/public/logo.png";
 import {
   Sidebar,
@@ -15,6 +16,7 @@ import {
 } from "@/src/components/ui/sidebar";
 import { TooltipProvider } from "@/src/components/ui/tooltip";
 import { SidebarNavigation } from "@/src/_features/navigation/components/SidebarNavigation";
+import { SignOutButton } from "@/src/_features/auth/components/SignOutButton";
 import { ScrollContainerProvider } from "@/src/components/global/ScrollContainer";
 import { BRAND } from "@/src/shared/constants";
 
@@ -27,7 +29,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton size="lg" asChild>
-                  <a href="/app/dashboard">
+                  <Link href="/">
                     <div className="flex aspect-square size-8 items-center justify-center rounded-lg">
                       <Image
                         src={LogoImage}
@@ -41,7 +43,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                         {BRAND.name}
                       </span>
                     </div>
-                  </a>
+                  </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
@@ -53,6 +55,9 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         <SidebarInset className="flex h-svh flex-col overflow-hidden">
           <header className="flex h-12 shrink-0 items-center gap-2 border-b bg-background/50 px-4">
             <SidebarTrigger className="-ml-1" />
+            <div className="ml-auto">
+              <SignOutButton />
+            </div>
           </header>
           <ScrollContainerProvider>{children}</ScrollContainerProvider>
         </SidebarInset>

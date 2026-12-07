@@ -80,6 +80,7 @@ export async function apiFetch<T>(
   try {
     response = await fetch(apiUrl(path), {
       ...init,
+      credentials: "include",
       headers: {
         ...(init.body ? { "content-type": "application/json" } : {}),
         ...init.headers,
@@ -87,6 +88,17 @@ export async function apiFetch<T>(
     });
   } catch (error) {
     throw toApiError(error);
+  }
+
+  if (response.status === 401 && typeof window !== "undefined") {
+    const isAuthRequest = path.startsWith("/api/v1/auth/");
+    const isLoginPage = window.location.pathname === "/login";
+    if (!isAuthRequest && !isLoginPage) {
+      const next = encodeURIComponent(
+        `${window.location.pathname}${window.location.search}`,
+      );
+      window.location.href = `/login?next=${next}`;
+    }
   }
 
   if (!response.ok) throw await apiErrorFromResponse(response);
