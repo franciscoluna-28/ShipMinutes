@@ -1,8 +1,6 @@
 # AI and costs
 
-## Gateway
-
-One interface, three adapters:
+## Gateways
 
 | Gateway | Transport | Default model |
 |---|---|---|
@@ -13,51 +11,33 @@ One interface, three adapters:
 Model resolution: schedule `gateway`/`model` → `AI_GATEWAY` / `AI_MODEL` → the
 adapter default. Reports store the resolved pair.
 
-The UI should hide this behind "AI: default". It is a schedule-level Advanced
-field, not a global setting.
-
 ## One call
 
-The gateway sends one `generateText` request per report:
+One `generateText` request per report:
 
 - `system` — report writer and evidence discipline
-- `prompt` — repo, branch, period, and bounded evidence
+- `prompt` — repo, branch, period, bounded evidence
 - `temperature: 0.2`
-- `maxOutputTokens` — `AI_MAX_OUTPUT_TOKENS` (default 1500)
-- `timeout.totalMs` — `AI_TIMEOUT_MS` (default 120000)
+- `AI_MAX_OUTPUT_TOKENS` (default 1500)
+- `AI_TIMEOUT_MS` (default 120000)
 
-The response must be a JSON object with `summary` and `sections`. Parsing strips
-code fences, extracts the JSON object, validates it with Zod, and normalizes
-8-character citations to full SHAs from the snapshot.
+The response is JSON with `summary` and `sections`. Parsing strips code fences,
+validates with Zod, and normalizes citations.
 
-## Cost guardrails
+## Guardrails
 
-Input is bounded before the call. There is no commit-count cap for MVP; the
-evidence character budget is the bound:
-
-- diff ≤ `REPORT_MAX_DIFF_CHARS_PER_COMMIT` (12000)
-- evidence ≤ `REPORT_MAX_EVIDENCE_CHARS` (60000)
-- output ≤ `AI_MAX_OUTPUT_TOKENS` (1500)
-
-Per-project daily budget: `REPORT_DAILY_TOKEN_BUDGET` (0 = unlimited). Checked
-before the call using `usage_events` for the current UTC day.
+- diff ≤ 12,000 chars per commit
+- evidence ≤ 60,000 chars
+- output ≤ 1,500 tokens
+- `REPORT_DAILY_TOKEN_BUDGET` per project per UTC day (0 = unlimited)
 
 ## Metering
 
-Every successful call writes a `usage_events` row **before** the report row:
-
-- project, schedule, report id (nullable at write time)
-- gateway, model, stage
-- input tokens, output tokens
-- `estimated_cost_usd` from the price table (null for unknown models)
-
-This keeps spend visible even if the process dies before the report is stored.
-Per-usage billing reads the ledger.
+Every successful call writes a `usage_events` row before the report: project,
+schedule, report id, gateway, model, tokens, and estimated cost. Spend is
+recorded even if the process dies before the report.
 
 ## Privacy
 
-Commit messages and capped diffs are sent to the chosen gateway. Nothing else
-leaves the process. Reports and commit metadata are stored; source code is not.
-
-Start with Claude/OpenRouter APIs and state this plainly in the privacy section.
-Do not build E2E or regional data controls pre-seed.
+Commit messages and capped diffs are sent to the selected gateway. Source code is
+not stored.

@@ -2,6 +2,17 @@
 
 Base path: `/api/v1`.
 
+## Auth
+
+Auth is required on every route below except health. Auth is enabled by
+default; see `docs/auth.md`.
+
+- `POST /auth/login` body `{ "user": "...", "password": "..." }` → `200`
+  `{ "user": "..." }`, or `401` on bad credentials
+  - Sets the `sm_session` httpOnly cookie
+- `POST /auth/logout` → `204`; clears the cookie
+- `GET /auth/session` → `{ enabled, authenticated, user }`
+
 ## Health
 
 - `GET /health` → `{ status: "ok" }`
@@ -59,8 +70,10 @@ The ledger is the source for per-usage billing.
 ## Errors
 
 All errors use `{ "error": "message" }`. Validation failures return `400` with
-`{ "error": "Invalid request parameters" }`. GitHub auth, permission, rate-limit,
-and missing-repository failures map to `401`, `403`, and `404`.
+`{ "error": "Invalid request parameters" }`. Unauthenticated requests to
+protected routes return `401` with `{ "error": "Unauthorized" }`. GitHub auth,
+permission, rate-limit, and missing-repository failures map to `401`, `403`, and
+`404`.
 
 ## OpenAPI
 

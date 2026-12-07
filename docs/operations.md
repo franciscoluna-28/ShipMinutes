@@ -4,7 +4,7 @@
 
 - Node.js 22+
 - npm 10+
-- Docker (for Postgres and the production images)
+- Docker
 - Native `git` (installed in the backend image)
 
 ## Local development
@@ -17,17 +17,20 @@ npm install
 npm run dev
 ```
 
-`npm run dev` rebuilds the backend image, starts Postgres + backend in Docker
-(Compose brings up the DB dependency), and runs the frontend locally.
+`backend/.env.example` includes working local auth defaults (`admin` /
+`change-me`). Replace the password hash and `AUTH_SECRET` before exposing the
+app.
+
+`npm run dev` builds the backend image, starts Postgres + backend in Docker, and
+runs the frontend locally.
 
 - Web: http://localhost:3000
 - API: http://localhost:4000
 - Health: http://localhost:4000/api/v1/health
-- Readiness: http://localhost:4000/api/v1/health/ready
 - Swagger: http://localhost:4000/docs
 
-The backend container applies migrations on boot. Run `npm run db:generate` after
-schema changes, then restart the backend.
+The backend applies migrations on boot. Run `npm run db:generate` after schema
+changes, then restart the backend.
 
 ## Full stack
 
@@ -35,30 +38,28 @@ schema changes, then restart the backend.
 docker compose up -d --build
 ```
 
-The backend runs migrations on boot and serves on port 4000. The frontend serves
-on port 3000. Postgres is a plain `postgres:16-alpine` image; there is no pgvector
-dependency.
-
 ## Environment
 
-See `backend/.env.example`. Required for normal operation:
+See `backend/.env.example`. Required:
 
 - `DATABASE_URL`
+- `AUTH_USER` and an Argon2id `AUTH_PASSWORD_HASH`
+- `AUTH_SECRET` (required in production)
 - `GITHUB_TOKEN` (private repos; recommended for rate limits)
-- `OPENROUTER_API_KEY` (or `ANTHROPIC_API_KEY` for the Anthropic gateway)
+- `OPENROUTER_API_KEY` (or `ANTHROPIC_API_KEY` for Anthropic)
 
-`AI_GATEWAY` selects `openrouter`, `anthropic`, or `ollama`. Models are chosen
-per schedule; `AI_MODEL` is the fallback.
+Auth is enabled by default. `AUTH_ENABLED=false` runs an open instance and is only
+for local experiments. See `docs/auth.md`.
 
-The frontend uses `NEXT_PUBLIC_API_URL` (default `http://localhost:4000`).
+`AI_GATEWAY` selects `openrouter`, `anthropic`, or `ollama`. Models are chosen per
+schedule; `AI_MODEL` is the fallback. The frontend uses `NEXT_PUBLIC_API_URL`.
 
 ## Scheduler
 
 - `REPORT_POLL_INTERVAL_MS` (default 60000)
 - `REPORT_RETRY_DELAY_MS` (default 300000)
-- The in-process loop starts after the HTTP server listens.
-- Run-now: `POST /api/v1/reports/schedules/:id/run` → `202`.
-- Interrupted runs are cleared on boot and become due immediately.
+- Run-now: `POST /api/v1/reports/schedules/:id/run` → `202`
+- Interrupted runs are cleared on boot and become due immediately
 
 ## Cost guardrails
 
@@ -75,11 +76,6 @@ The frontend uses `NEXT_PUBLIC_API_URL` (default `http://localhost:4000`).
 - Destructive reset (refuses in production): `npm run db:reset`
 
 Never edit an applied migration. Add a new one.
-
-## Delete a project
-
-Deleting a `projects` row cascades schedules and reports. Clones are ephemeral,
-so nothing else needs cleaning up.
 
 ## Logs
 

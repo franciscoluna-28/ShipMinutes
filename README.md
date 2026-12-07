@@ -25,7 +25,7 @@ served on a permanent page. No chat, no stored source code, no PM features.
 ## Stack
 
 - Fastify 5 + TypeScript
-- PostgreSQL (plain, no pgvector)
+- PostgreSQL
 - Drizzle ORM
 - Vercel AI SDK with OpenRouter (default), Anthropic, and Ollama adapters
 - Next.js 16 + React 19 + TanStack Query + Tailwind v4 + shadcn/ui
@@ -41,8 +41,15 @@ npm install
 npm run dev
 ```
 
+`backend/.env.example` includes working local auth defaults (`admin` /
+`change-me`). Replace the password hash and `AUTH_SECRET` before exposing the
+app.
+
 `npm run dev` rebuilds the backend image, starts Postgres + backend in Docker
 (Compose brings up the DB dependency), and runs the frontend locally.
+
+Auth is required by default. The example env uses `admin` / `change-me`; change
+`AUTH_USER` and `AUTH_PASSWORD_HASH` before exposing the app. See `docs/auth.md`.
 
 - Web: http://localhost:3000
 - API: http://localhost:4000
@@ -60,39 +67,19 @@ docker compose up -d --build
 ## Layout
 
 ```
-backend/    Fastify API, jobs-as-schedules, report pipeline
+backend/    Fastify API, schedules-as-jobs, report pipeline
 frontend/   Next.js app: reports, schedules, repositories, settings
-docs/       architecture, data model, decisions, operations
+docs/       architecture, data model, API, operations, auth
 ```
 
 ## Docs
 
 - `docs/architecture.md`
+- `docs/auth.md`
 - `docs/data-model.md`
 - `docs/ingestion-evidence.md`
 - `docs/ai-costs.md`
 - `docs/scheduler.md`
 - `docs/api.md`
 - `docs/operations.md`
-- `docs/decisions.md`
 - `docs/testing.md`
-
-## Status
-
-Backend complete through M6:
-
-- M0 skeleton, schema, Docker, health
-- M1 GitHub discovery + projects
-- M2 ephemeral clone + capped diff evidence
-- M3 AI gateway + token/cost ledger
-- M4 report generation + permanent `/r/:id` page
-- M5 schedules, atomic claim loop, run-now, budget guard
-- M6 tests, docs, full-stack verification
-
-Frontend complete for MVP:
-
-- Reports dashboard with schedules and run-now
-- Repository connect/list/remove
-- Report detail sheet and permanent page link
-- Settings with usage today
-- Default shadcn theme, no chat/RAG UI
