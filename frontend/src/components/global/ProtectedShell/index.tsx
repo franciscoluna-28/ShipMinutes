@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { AuthGate } from "@/src/_features/auth/components/AuthGate";
 import { DashboardShell } from "@/src/components/global/DashboardShell";
 import { Skeleton } from "@/src/components/ui/skeleton";
 
@@ -27,14 +28,12 @@ function DashboardSkeleton() {
   );
 }
 
-export default function SidebarLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function ProtectedShell({ children }: { children: React.ReactNode }) {
   return (
     <Suspense fallback={<DashboardSkeleton />}>
-      <DashboardShell>{children}</DashboardShell>
+      <AuthGate>
+        <DashboardShell>{children}</DashboardShell>
+      </AuthGate>
     </Suspense>
   );
 }

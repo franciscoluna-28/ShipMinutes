@@ -17,13 +17,13 @@ const NAV_ITEMS = [
     id: "reports",
     label: "Reports",
     icon: LayoutDashboard,
-    route: "/app/dashboard",
+    route: "/",
   },
   {
     id: "settings",
     label: "Settings",
     icon: Settings,
-    route: "/app/settings",
+    route: "/settings",
   },
 ] as const;
 
@@ -39,7 +39,11 @@ export function SidebarNavigation() {
             <SidebarMenuItem key={item.id}>
               <SidebarMenuButton
                 asChild
-                isActive={pathname.startsWith(item.route)}
+                isActive={
+                  item.route === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(item.route)
+                }
                 tooltip={item.label}
               >
                 <Link href={item.route}>
