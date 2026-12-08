@@ -37,6 +37,7 @@ import {
   localCadenceLabel,
 } from "@/src/_features/reports/lib/time";
 import { humanizeScheduleError } from "@/src/_features/reports/lib/errors";
+import { IS_SAMPLE_MODE } from "@/src/shared/constants";
 
 type Props = {
   schedule: ReportSchedule;
@@ -201,47 +202,51 @@ export function ScheduleCard({
             </PopoverContent>
           </Popover>
 
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => onRun(schedule)}
-            disabled={busy}
-          >
-            {busy ? (
-              <Loader2 className="animate-spin" aria-hidden />
-            ) : (
-              <Play data-icon="inline-start" />
-            )}
-            {isRunning ? "Starting…" : busy ? "Running…" : "Run now"}
-          </Button>
-
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
+          {!IS_SAMPLE_MODE && (
+            <>
               <Button
                 type="button"
-                variant="ghost"
-                size="icon-sm"
-                aria-label={`Schedule actions for ${repoFullName}`}
+                variant="outline"
+                size="sm"
+                onClick={() => onRun(schedule)}
+                disabled={busy}
               >
-                <MoreHorizontal />
+                {busy ? (
+                  <Loader2 className="animate-spin" aria-hidden />
+                ) : (
+                  <Play data-icon="inline-start" />
+                )}
+                {isRunning ? "Starting…" : busy ? "Running…" : "Run now"}
               </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onSelect={() => onEdit(schedule)}>
-                <Pencil />
-                Edit
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                variant="destructive"
-                onSelect={() => onDelete(schedule)}
-              >
-                <Trash2 />
-                Delete
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={`Schedule actions for ${repoFullName}`}
+                  >
+                    <MoreHorizontal />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem onSelect={() => onEdit(schedule)}>
+                    <Pencil />
+                    Edit
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    variant="destructive"
+                    onSelect={() => onDelete(schedule)}
+                  >
+                    <Trash2 />
+                    Delete
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </>
+          )}
         </div>
       </div>
     </div>

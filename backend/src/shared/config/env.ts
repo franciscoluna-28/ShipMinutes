@@ -2,6 +2,12 @@ import { z } from "zod";
 
 export const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  SAMPLE_MODE: z
+    .preprocess(
+      (value) => (value === "" || value === undefined ? "false" : value),
+      z.enum(["true", "false"]),
+    )
+    .transform((value) => value === "true"),
   PORT: z.coerce.number().int().positive().default(4000),
   HOST: z.string().default("0.0.0.0"),
   DATABASE_URL: z

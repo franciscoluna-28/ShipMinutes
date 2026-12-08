@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "docker compose up -d --build backend && cd frontend && npm run dev",
+    "sample": "node scripts/sample.mjs",
     "build": "npm --prefix backend run build && npm --prefix frontend run build",
     "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck",
     "lint": "npm --prefix frontend run lint",

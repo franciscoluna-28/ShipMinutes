@@ -146,6 +146,12 @@ export function createReportsService(
   async function generateReport(
     input: GenerateReportInput,
   ): Promise<ReportDTO> {
+    if (env.SAMPLE_MODE) {
+      throw httpErrors.conflict(
+        "Sample mode: report generation is disabled",
+      );
+    }
+
     const project = await deps.projects.getById(input.projectId);
     if (!project) throw httpErrors.notFound("Project not found");
 

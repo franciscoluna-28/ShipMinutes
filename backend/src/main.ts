@@ -25,7 +25,9 @@ async function main() {
       `backend running at http://${env.HOST}:${env.PORT}`,
     );
     await gitWorkspaceService.sweep();
-    startReportScheduler();
+    if (!env.SAMPLE_MODE) {
+      startReportScheduler();
+    }
   } catch (error) {
     logger.error({ err: error }, "failed to start");
     process.exit(1);

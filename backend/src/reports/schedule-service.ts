@@ -361,6 +361,12 @@ export function createScheduleService(
   async function runNow(
     id: string,
   ): Promise<{ scheduleId: string; status: "running" }> {
+    if (env.SAMPLE_MODE) {
+      throw httpErrors.conflict(
+        "Sample mode: report generation is disabled",
+      );
+    }
+
     const schedule = await deps.schedules.getSchedule(id);
     if (!schedule) throw httpErrors.notFound("Schedule not found");
 

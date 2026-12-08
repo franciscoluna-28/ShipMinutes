@@ -29,6 +29,7 @@ import {
 } from "@/src/_features/reports/services/reports-api";
 import { queryKeys } from "@/src/shared/services/keys";
 import { errorMessage } from "@/src/shared/api/client";
+import { IS_SAMPLE_MODE } from "@/src/shared/constants";
 
 export function ReportsDashboard() {
   const queryClient = useQueryClient();
@@ -147,12 +148,14 @@ export function ReportsDashboard() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Reports</h1>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button onClick={openNew}>
-            <Plus data-icon="inline-start" />
-            New schedule
-          </Button>
-        </div>
+        {!IS_SAMPLE_MODE && (
+          <div className="flex flex-wrap items-center gap-2">
+            <Button onClick={openNew}>
+              <Plus data-icon="inline-start" />
+              New schedule
+            </Button>
+          </div>
+        )}
       </div>
 
       {error && (

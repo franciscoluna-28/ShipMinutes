@@ -18,6 +18,7 @@ import { TooltipProvider } from "@/src/components/ui/tooltip";
 import { SidebarNavigation } from "@/src/_features/navigation/components/SidebarNavigation";
 import { SignOutButton } from "@/src/_features/auth/components/SignOutButton";
 import { ScrollContainerProvider } from "@/src/components/global/ScrollContainer";
+import { SampleBanner } from "@/src/components/global/SampleBanner";
 import { BRAND } from "@/src/shared/constants";
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {
@@ -53,6 +54,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           </SidebarContent>
         </Sidebar>
         <SidebarInset className="flex h-svh flex-col overflow-hidden">
+          <SampleBanner />
           <header className="flex h-12 shrink-0 items-center gap-2 border-b bg-background/50 px-4">
             <SidebarTrigger className="-ml-1" />
             <div className="ml-auto">
