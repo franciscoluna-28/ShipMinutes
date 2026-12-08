@@ -1,0 +1,58 @@
+{
+  "projects": [
+    {
+      "id": "5ac9b4d8-2463-481d-b9b7-7444196a4b03",
+      "owner": "formbricks",
+      "repo": "formbricks",
+      "defaultBranch": "main",
+      "createdAt": "2026-12-04T20:51:48.597Z",
+      "updatedAt": "2026-12-04T20:51:48.597Z"
+    },
+    {
+      "id": "c351f06f-a2ab-4f20-ac3f-9aa2dd16ec39",
+      "owner": "franciscoluna-28",
+      "repo": "scrapecat",
+      "defaultBranch": "master",
+      "createdAt": "2026-12-07T01:31:55.284Z",
+      "updatedAt": "2026-12-07T01:31:55.284Z"
+    }
+  ],
+  "schedules": [
+    {
+      "id": "36988451-1d3b-4ada-ad79-7bb0329ae7f7",
+      "projectId": "5ac9b4d8-2463-481d-b9b7-7444196a4b03",
+      "branch": "main",
+      "cadence": "daily",
+      "dayOfWeek": 5,
+      "hourLocal": 9,
+      "timezone": "America/Caracas",
+      "enabled": true,
+      "gateway": "openrouter",
+      "model": "google/gemma-4-31b-it",
+      "nextRunAt": "2026-12-08T13:00:00.000Z",
+      "running": false,
+      "lastSuccessAt": "2026-12-07T14:12:40.816Z",
+      "lastError": null,
+      "createdAt": "2026-12-04T20:51:53.574Z",
+      "updatedAt": "2026-12-07T14:12:55.096Z"
+    },
+    {
+      "id": "7b335131-75d6-4561-95d2-34ee3b6744a7",
+      "projectId": "c351f06f-a2ab-4f20-ac3f-9aa2dd16ec39",
+      "branch": "master",
+      "cadence": "weekly",
+      "dayOfWeek": 1,
+      "hourLocal": 10,
+      "timezone": "America/Caracas",
+      "enabled": true,
+      "gateway": "openrouter",
+      "model": "google/gemma-4-31b-it",
+      "nextRunAt": "2026-12-14T14:00:00.000Z",
+      "running": false,
+      "lastSuccessAt": "2026-12-07T14:12:40.816Z",
+      "lastError": null,
+      "createdAt": "2026-12-07T01:32:10.975Z",
+      "updatedAt": "2026-12-07T14:13:02.798Z"
+    }
+  ]
+}

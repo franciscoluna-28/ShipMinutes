@@ -1,0 +1,281 @@
+{
+  "reports": [
+    {
+      "id": "8744e9be-4459-4e3a-8bf3-4a3a31106bc2",
+      "projectId": "5ac9b4d8-2463-481d-b9b7-7444196a4b03",
+      "scheduleId": "36988451-1d3b-4ada-ad79-7bb0329ae7f7",
+      "branch": "main",
+      "periodStart": "2026-12-05T00:00:00.000Z",
+      "periodEnd": "2026-12-05T00:00:00.000Z",
+      "content": {
+        "summary": "Improved the feedback unification process by clarifying how question tracking is handled for surveys.",
+        "sections": [
+          {
+            "key": "shipped",
+            "items": [
+              {
+                "text": "Added visual indicators and localized messaging to show whether a feedback source tracks all supported questions (including future additions) or only a specific selection.",
+                "commitShas": [
+                  "e7460bf98ba444c10a2cde2d3a2db3c05c40fc81"
+                ]
+              }
+            ],
+            "title": "Shipped"
+          }
+        ]
+      },
+      "sourceCommits": [
+        {
+          "sha": "e7460bf98ba444c10a2cde2d3a2db3c05c40fc81",
+          "url": "https://github.com/formbricks/formbricks/commit/e7460bf98ba444c10a2cde2d3a2db3c05c40fc81",
+          "author": "Javi Aguilar",
+          "message": "feat(unify-feedback): show whether a feedback source tracks every question [ENG-2358] (#10347)\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "additions": 138,
+          "deletions": 33,
+          "committedAt": "2026-12-06T11:12:19.000Z",
+          "filesChanged": [
+            "apps/web/locales/de-DE.json",
+            "apps/web/locales/en-US.json",
+            "apps/web/locales/es-ES.json",
+            "apps/web/locales/fr-FR.json",
+            "apps/web/locales/hu-HU.json",
+            "apps/web/locales/ja-JP.json",
+            "apps/web/locales/nl-NL.json",
+            "apps/web/locales/pt-BR.json",
+            "apps/web/locales/pt-PT.json",
+            "apps/web/locales/ro-RO.json",
+            "apps/web/locales/ru-RU.json",
+            "apps/web/locales/sv-SE.json",
+            "apps/web/locales/tr-TR.json",
+            "apps/web/locales/zh-Hans-CN.json",
+            "apps/web/locales/zh-Hant-TW.json",
+            "apps/web/modules/ee/unify-feedback/sources/components/formbricks-question-list.tsx",
+            "apps/web/modules/ee/unify-feedback/sources/utils.test.ts",
+            "apps/web/modules/ee/unify-feedback/sources/utils.ts"
+          ]
+        }
+      ],
+      "gateway": "openrouter",
+      "model": "google/gemma-4-31b-it",
+      "inputTokens": 4468,
+      "outputTokens": 128,
+      "estimatedCostUsd": null,
+      "promptVersion": "1",
+      "evidenceChars": 13098,
+      "commitsScanned": 1,
+      "filesTouched": 18,
+      "commitsIncluded": 1,
+      "createdAt": "2026-12-07T01:30:36.485Z"
+    },
+    {
+      "id": "66262d11-8102-4ee4-b654-1da323a73eb8",
+      "projectId": "5ac9b4d8-2463-481d-b9b7-7444196a4b03",
+      "scheduleId": "36988451-1d3b-4ada-ad79-7bb0329ae7f7",
+      "branch": "main",
+      "periodStart": "2026-12-03T00:00:00.000Z",
+      "periodEnd": "2026-12-03T00:00:00.000Z",
+      "content": {
+        "summary": "This update focuses on strengthening security posture through automated linting rules, dependency patching, and expanded end-to-end test coverage for critical authentication flows.",
+        "sections": [
+          {
+            "key": "shipped",
+            "items": [
+              {
+                "text": "Implemented new security linting rules to prevent Regular Expression Denial of Service (ReDoS) by banning the use of request input in RegExp constructors (03865b2f).",
+                "commitShas": [
+                  "03865b2ff3f2108164d294c9013cccb337015850"
+                ]
+              },
+              {
+                "text": "Expanded E2E test coverage to include first-run onboarding, password resets, email verification, and invite-based signups (07fecb62).",
+                "commitShas": [
+                  "07fecb62ff08c30f054b4f84ddfe3b9cd17f3dee"
+                ]
+              },
+              {
+                "text": "Automated Dependabot PR reviews by automatically requesting review from the repository owner (8226b6af).",
+                "commitShas": [
+                  "8226b6af966e1cf60d170258fbfa82e75a6cb379"
+                ]
+              }
+            ],
+            "title": "Shipped"
+          },
+          {
+            "key": "fixed",
+            "items": [
+              {
+                "text": "Resolved high and medium security findings by adding explicit safety markers to sanitized HTML renders and ignoring false positives in lockfiles (f0df3557).",
+                "commitShas": [
+                  "f0df3557503e518e4af1f9399f99fab5093586a2"
+                ]
+              },
+              {
+                "text": "Prevented Vitest from incorrectly collecting temporary oxlint fixture files as tests, which previously caused intermittent failures (b88ff702).",
+                "commitShas": [
+                  "b88ff7023f019103481d870960340df6fa1587de"
+                ]
+              }
+            ],
+            "title": "Fixed"
+          },
+          {
+            "key": "infra",
+            "items": [
+              {
+                "text": "Patched vulnerable transitive dependencies including dompurify, ws, and fast-xml-parser to resolve known security advisories (046be3b5).",
+                "commitShas": [
+                  "046be3b5ea31610e0f835ee476b2619b0a439165"
+                ]
+              }
+            ],
+            "title": "Infrastructure"
+          }
+        ]
+      },
+      "sourceCommits": [
+        {
+          "sha": "03865b2ff3f2108164d294c9013cccb337015850",
+          "url": "https://github.com/formbricks/formbricks/commit/03865b2ff3f2108164d294c9013cccb337015850",
+          "author": "Tiago",
+          "message": "chore(standards): security rules, mocked-Prisma test lines and lint checks [ENG-7450] (#10168)\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "additions": 2198,
+          "deletions": 247,
+          "committedAt": "2026-12-04T19:48:03.000Z",
+          "filesChanged": [
+            ".agents/skills/pr/SKILL.md",
+            ".coderabbit.yaml",
+            "AGENTS.md",
+            "CODING_STANDARDS.md",
+            "apps/web/modules/custom-css/lib/service.ts",
+            "apps/web/modules/mcp/tools/response-schemas.ts",
+            "apps/web/modules/survey/list/lib/prefetch-survey-list.test.ts",
+            "apps/web/modules/survey/list/lib/prefetch-survey-list.test.tsx",
+            "packages/config-oxlint/README.md",
+            "packages/config-oxlint/base.d.mts",
+            "packages/config-oxlint/base.mjs",
+            "packages/config-oxlint/plugins/formbricks.mjs",
+            "packages/config-oxlint/sonar-parity.mjs",
+            "packages/types/surveys/types.ts",
+            "packages/workflows/src/types/common.ts",
+            "packages/workflows/src/types/runs.ts",
+            "packages/workflows/src/types/triggers/response-completed.ts",
+            "scripts/loose-schema-lint.test.ts",
+            "scripts/request-regexp-lint.test.ts",
+            "scripts/sonar-parity-lint.test.ts",
+            "scripts/tsx-unit-test-lint.test.ts"
+          ]
+        },
+        {
+          "sha": "f0df3557503e518e4af1f9399f99fab5093586a2",
+          "url": "https://github.com/formbricks/formbricks/commit/f0df3557503e518e4af1f9399f99fab5093586a2",
+          "author": "Tiago",
+          "message": "chore(security): clear the Oneleet high and medium code findings (#10342)\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "additions": 42,
+          "deletions": 1,
+          "committedAt": "2026-12-04T19:46:28.000Z",
+          "filesChanged": [
+            ".oneleetignore.json",
+            "apps/web/lib/sentry/SentryClientConfigScript.tsx",
+            "apps/web/modules/setup/(fresh-instance)/intro/page.tsx",
+            "apps/web/modules/survey/link/components/link-survey-boot-watchdog-script.tsx",
+            "apps/web/modules/survey/multi-language-surveys/components/translation-row.tsx",
+            "apps/web/modules/ui/components/chart/index.tsx",
+            "docker/cube-image/.npmrc",
+            "docker/traefik-auth-smoke.sh",
+            "packages/email/emails/survey/embed-survey-preview-email.tsx",
+            "packages/email/emails/survey/follow-up-email.tsx",
+            "packages/email/src/components/email-element-header.tsx",
+            "packages/survey-ui/src/components/general/label.tsx",
+            "packages/surveys/src/components/general/headline.tsx",
+            "packages/surveys/src/components/general/subheader.tsx"
+          ]
+        },
+        {
+          "sha": "046be3b5ea31610e0f835ee476b2619b0a439165",
+          "url": "https://github.com/formbricks/formbricks/commit/046be3b5ea31610e0f835ee476b2619b0a439165",
+          "author": "Tiago",
+          "message": "chore(deps): patch dompurify, ws and fast-xml-parser flagged by Oneleet (#10346)\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "additions": 22,
+          "deletions": 8,
+          "committedAt": "2026-12-04T19:44:49.000Z",
+          "filesChanged": [
+            "apps/web/package.json",
+            "pnpm-workspace.yaml"
+          ]
+        },
+        {
+          "sha": "b88ff7023f019103481d870960340df6fa1587de",
+          "url": "https://github.com/formbricks/formbricks/commit/b88ff7023f019103481d870960340df6fa1587de",
+          "author": "Matti Nannt",
+          "message": "fix(test): keep vitest from collecting oxlint lint-test fixtures [ENG-7783] (#10338)\n\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Tiago Farto <tiago@formbricks.com>",
+          "additions": 46,
+          "deletions": 10,
+          "committedAt": "2026-12-04T19:41:27.000Z",
+          "filesChanged": [
+            "apps/web/vite.config.mts",
+            "packages/config-oxlint/fixture-dirs.d.mts",
+            "packages/config-oxlint/fixture-dirs.mjs",
+            "packages/config-oxlint/package.json",
+            "packages/config-oxlint/testing.mjs",
+            "packages/surveys/vite.config.mts",
+            "packages/types/package.json",
+            "packages/types/vitest.config.mts",
+            "scripts/sonar-parity-lint.test.ts",
+            "scripts/unused-disable-directives-lint.test.ts",
+            "vitest.root.config.mts"
+          ]
+        },
+        {
+          "sha": "07fecb62ff08c30f054b4f84ddfe3b9cd17f3dee",
+          "url": "https://github.com/formbricks/formbricks/commit/07fecb62ff08c30f054b4f84ddfe3b9cd17f3dee",
+          "author": "Matti Nannt",
+          "message": "test(e2e): cover first run, password reset, email verification and invite signup (#10328)\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+          "additions": 632,
+          "deletions": 186,
+          "committedAt": "2026-12-04T11:52:09.000Z",
+          "filesChanged": [
+            ".github/workflows/e2e.yml",
+            "apps/web/modules/auth/lib/verification-links.ts",
+            "apps/web/playwright/account-settings.spec.ts",
+            "apps/web/playwright/email-verification.spec.ts",
+            "apps/web/playwright/first-run.spec.ts",
+            "apps/web/playwright/invite-existing-account.spec.ts",
+            "apps/web/playwright/invite.spec.ts",
+            "apps/web/playwright/onboarding.spec.ts",
+            "apps/web/playwright/password-reset.spec.ts",
+            "apps/web/playwright/signup.spec.ts",
+            "apps/web/playwright/utils/auth-forms.ts",
+            "apps/web/playwright/utils/click-until.ts",
+            "apps/web/playwright/utils/helper.ts",
+            "apps/web/playwright/utils/mailbox.ts",
+            "docs/development/standards/qa/testing-methodology.mdx"
+          ]
+        },
+        {
+          "sha": "8226b6af966e1cf60d170258fbfa82e75a6cb379",
+          "url": "https://github.com/formbricks/formbricks/commit/8226b6af966e1cf60d170258fbfa82e75a6cb379",
+          "author": "Tiago",
+          "message": "ci: request review from the owner on Dependabot PRs (#10322)\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "additions": 42,
+          "deletions": 0,
+          "committedAt": "2026-12-04T10:27:54.000Z",
+          "filesChanged": [
+            ".github/workflows/dependabot-reviewer.yml"
+          ]
+        }
+      ],
+      "gateway": "openrouter",
+      "model": "google/gemma-4-31b-it",
+      "inputTokens": 19234,
+      "outputTokens": 542,
+      "estimatedCostUsd": null,
+      "promptVersion": "1",
+      "evidenceChars": 57239,
+      "commitsScanned": 8,
+      "filesTouched": 94,
+      "commitsIncluded": 6,
+      "createdAt": "2026-12-04T20:52:12.518Z"
+    }
+  ]
+}
