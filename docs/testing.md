@@ -6,6 +6,8 @@
 npm run typecheck
 npm test
 npm run build
+npm run sample
+npm --prefix backend run sample:seed
 ```
 
 `npm run check` runs typecheck + tests. Frontend: `npm --prefix frontend run

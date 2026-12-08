@@ -42,6 +42,16 @@ app.
 `npm run dev` rebuilds the backend image, starts Postgres + backend in Docker
 (Compose brings up the DB dependency), and runs the frontend locally.
 
+## Sample demo
+
+```bash
+npm run sample
+```
+
+Starts Postgres, seeds the fixtures in `fixtures/`, and runs the UI with a sample
+banner. Cloning and model calls are skipped, so no GitHub token or AI key is
+needed. Requires Node 22+ and native `git`.
+
 Auth is required by default. The example env uses `admin` / `change-me`; change
 `AUTH_USER` and `AUTH_PASSWORD_HASH` before exposing the app. See `docs/auth.md`.
 
