@@ -46,8 +46,30 @@ describe("AI gateway", () => {
         temperature: 0.2,
         maxOutputTokens: 500,
         timeout: { totalMs: 1000 },
+        providerOptions: { openrouter: { reasoningEffort: "none" } },
       }),
     );
+  });
+
+  it("rejects an empty response with the finish reason", async () => {
+    const loggerError = vi.fn();
+    const generate = vi.fn(async () => ({
+      text: "",
+      finishReason: "length",
+      usage: { inputTokens: 1, outputTokens: 1500 },
+    }));
+    const gateway = makeGateway(generate, { loggerError });
+
+    await expect(
+      gateway.generateReport({
+        gateway: "openrouter",
+        model: "vendor/model",
+        system: "system",
+        prompt: "prompt",
+      }),
+    ).rejects.toThrow("AI returned no content");
+
+    expect(loggerError).toHaveBeenCalled();
   });
 
   it("rejects a malformed payload", async () => {

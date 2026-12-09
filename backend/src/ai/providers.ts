@@ -8,7 +8,7 @@ export type ResolvedAIModel = {
 };
 
 const DEFAULT_MODELS: Record<AIGateway, string> = {
-  openrouter: "openai/gpt-oss-20b:free",
+  openrouter: "openai/gpt-4o-mini",
   anthropic: "claude-3-5-haiku-latest",
   ollama: "llama3.2:1b",
 };

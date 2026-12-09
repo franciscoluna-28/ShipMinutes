@@ -79,6 +79,14 @@ export function createAIGateway(overrides: Partial<AIGatewayDeps> = {}) {
   ): Promise<GenerateReportResult> {
     let result: Awaited<ReturnType<typeof generateText>>;
 
+    // Reasoning models can spend the whole output budget on reasoning and
+    // return empty text, which the JSON parser cannot read. Reports do not
+    // need chain-of-thought, so turn it off for OpenRouter.
+    const providerOptions =
+      input.gateway === "openrouter"
+        ? { openrouter: { reasoningEffort: "none" } }
+        : undefined;
+
     try {
       result = await deps.generateText({
         model: deps.createModel({ gateway: input.gateway, model: input.model }),
@@ -87,6 +95,7 @@ export function createAIGateway(overrides: Partial<AIGatewayDeps> = {}) {
         temperature: 0.2,
         maxOutputTokens: input.maxOutputTokens ?? deps.maxOutputTokens,
         timeout: { totalMs: input.timeoutMs ?? deps.timeoutMs },
+        providerOptions,
       });
     } catch (error) {
       deps.logger.error(
@@ -98,6 +107,21 @@ export function createAIGateway(overrides: Partial<AIGatewayDeps> = {}) {
         "AI report call failed",
       );
       throw error;
+    }
+
+    if (!result.text.trim()) {
+      deps.logger.error(
+        {
+          gateway: input.gateway,
+          model: input.model,
+          finishReason: result.finishReason,
+          outputTokens: result.usage.outputTokens,
+        },
+        "AI report response was empty",
+      );
+      throw new Error(
+        `AI returned no content (finish: ${result.finishReason ?? "unknown"}). The model may have used its output budget on reasoning.`,
+      );
     }
 
     let content: ReportContent;
